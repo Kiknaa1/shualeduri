@@ -1,0 +1,378 @@
+1.1 დირექტორიისა და ფაილის შექმნა
+mkdir archive_dir
+echo "1024" > base_config.txt
+
+1.2 Hard Link-ის შექმნა
+ln base_config.txt archive_dir/backup_config
+
+1.3 ინფორმაციის შემოწმება
+ls -l base_config.txt archive_dir/backup_config
+
+1.4 Soft Link-ის (Symbolic Link) შექმნა
+ln -s backup_config archive_dir/shortcut_config
+
+1.5 ორიგინალის წაშლა და მონაცემების შემოწმება
+rm base_config.txt
+cat archive_dir/backup_config
+
+
+2.1 ფაილის შექმნა სიით
+echo -e "Apple\nBanana\nOrange\nGrapes\nMango" > fruits.txt
+
+2.2 სიის შებრუნება (tac)
+tac fruits.txt > reversed_fruits.txt
+
+2.3 ძებნა (grep)
+grep -i "g" reversed_fruits.txt
+
+2.4 ტექსტის ჩანაცვლება (sed)
+sed 's/Apple/Pineapple/' fruits.txt
+
+2.5 ფაილების გაერთიანებული ჩვენება
+cat fruits.txt reversed_fruits.txt
+
+
+3.1 ფაილების ძებნა ბმულების მიხედვით
+find . -type f -links 2
+
+3.2 ფაილის ძებნა მონაცემთა ბაზაში (locate)
+locate bashrc
+
+3.3 პროგრამის მდებარეობის პოვნა (which)
+which grep
+
+3.4 სრული ინფორმაცია ბრძანებაზე (whereis)
+whereis mkdir
+
+3.5 ელიასის (Alias) შექმნა და ნახვა
+alias sys_update='sudo apt update'
+alias
+
+
+1.1 დირექტორიის შექმნა
+mkdir sys_logs
+
+1.2 ფაილის შექმნა და ტექსტის ჩაწერა
+echo "System Boot Failure" > sys_logs/error.log
+
+1.3 Soft Link-ის შექმნა Home დირექტორიაში
+ln -s ~/sys_logs/error.log ~/latest_error
+
+1.4 ინფორმაციის ნახვა და ახსნა
+ls -l ~/latest_error
+echo "ისრის სიმბოლო (->) მიუთითებს იმაზე, რომ ფაილი არის Soft Link და გვიჩვენებს იმ გზას (path), რომელზეც ის რეალურად არის მიბმული." > link_info.txt
+
+1.5 ბმულის წაშლა და ორიგინალის შემოწმება
+rm ~/latest_error
+cat sys_logs/error.log
+
+
+2.1 ფაილის შექმნა სიით
+echo -e "Nino\nGiorgi\nAna\nDato" > students.txt
+
+2.2 მონაცემის დამატება (Append)
+echo "Mariami" >> students.txt
+
+2.3 ძებნა და გადამისამართება
+grep "Ana" students.txt > passed.txt
+
+2.4 ტექსტის ჩანაცვლება ეკრანზე (sed)
+sed 's/Giorgi/Saba/' students.txt
+
+2.5 სიის შებრუნება (tac)
+tac students.txt
+
+
+3.1 ფაილების ძებნა სისტემაში (ერორების იგნორირებით)
+find / -name "*.log" 2>/dev/null
+
+3.2 ძებნის შედეგის შეზღუდვა (Piping)
+find / -name "*.log" 2>/dev/null | head -n 5
+
+3.3 Locate და Less (გვერდობრივი კითხვა)
+locate syslog | less
+
+3.4 ელიასის (Alias) შექმნა
+alias quiet_find='find . -type f 2>/dev/null'
+alias
+
+
+1.1 დირექტორიისა და ფაილის შექმნა
+mkdir project_data
+echo "int main() { return 0; }" > project_data/source_code.txt
+
+1.2 Hard Link-ის შექმნა
+ln project_data/source_code.txt project_data/backup_code.txt
+
+1.3 Inode ნომრის შემოწმება
+ls -li project_data
+
+1.4 ორიგინალის წაშლა
+Bash
+rm project_data/source_code.txt
+
+1.5 შიგთავსის ნახვა და ახსნა
+cat project_data/backup_code.txt
+echo "მონაცემები შენარჩუნდა, რადგან Hard Link პირდაპირ მონაცემების inode-ზე მიუთითებს. ფაილი დისკიდან მხოლოდ მაშინ იშლება, როცა მასზე მიბმული ყველა ბმული (Hard Link) წაიშლება." > answer.txt
+
+
+2.1 ფაილის შექმნა (auth.log)
+echo -e "Login Success\nLogin Failed\nLogin Failed\nLogin Success\nSystem Error" > auth.log
+
+2.2 ძებნა და შენახვა (grep)
+grep "Failed" auth.log > alerts.txt
+
+2.3 ტექსტის ჩანაცვლება ეკრანზე (sed)
+sed 's/System Error/CRITICAL ERROR/' auth.log
+
+2.4 ბოლო ხაზების ნახვა (tail)
+tail -n 2 auth.log
+
+2.5 კონკრეტული ხაზების ამოღება (Pipe |)
+head -n 3 auth.log | tail -n 2
+
+
+3.1 კომპლექსური ძებნა (find + tail)
+find /etc -name "*ssh*" 2>/dev/null | tail -n 3
+
+3.2 ბრძანების გზის შენახვა (which)
+which grep > cmd_location.txt
+
+3.3 სრული ინფორმაცია ბრძანებაზე (whereis)
+whereis find
+
+3.4 ნაკადების თეორია
+echo "სტანდარტული შეცდომების ნაკადის (Standard Error) ნომერია 2." > stream_theory.txt
+
+3.5 ელიასის (Alias) შექმნა ბაზის განსაახლებლად
+alias update_db='sudo updatedb'
+
+
+1.1 სტრუქტურის შექმნა (mkdir -p)
+mkdir -p company/hr company/it
+
+1.2 ფაილის შექმნა it-ში
+echo "Stable" > company/it/network.txt
+
+1.3 დირექტორიაში გადასვლა
+cd company/hr
+
+1.4 Soft Link-ის შექმნა ფარდობითი გზით
+ln -s ../it/network.txt it_status
+
+1.5 Home-ში დაბრუნება და სრული წაშლა
+cd ~
+rm -rf company
+
+
+2.1 ფაილის შექმნა (server.conf)
+echo -e "PORT=8080\nUSER=root\nHOST=localhost\nTIMEOUT=30" > server.conf
+
+2.2 ძებნა (grep)
+grep "USER" server.conf
+
+2.3 ტექსტის ჩანაცვლება ეკრანზე (sed)
+sed 's/PORT=8080/PORT=443/' server.conf
+
+2.4 ფაილის შებრუნება და შენახვა (tac)
+tac server.conf > server_rev.conf
+
+2.5 ფაილების გაერთიანებული გამოტანა (cat)
+cat server.conf server_rev.conf
+
+
+3.1 ძებნა და შედეგის შენახვა ფაილში
+find /var -name "*log*" 2>/dev/null > var_logs.txt
+
+3.2 სწრაფი ძებნა და ლიმიტირება (locate + head)
+locate passwd | head -n 10
+
+3.3 ბრძანების ადგილმდებარეობა (which)
+which echo
+
+3.4 უსაფრთხო ძებნის ელიასი
+alias search_safe='find / -name "test*" 2>/dev/null'
+alias
+
+
+1.1 ფაილის შექმნა ტექსტით
+echo "GNU is the system, Linux is the kernel." > linux_history.txt
+
+1.2 იერარქიული სტრუქტურის შექმნა (mkdir -p)
+mkdir -p midterm/theory midterm/practical/data
+
+1.3 ფაილის გადატანა და დირექტორიის შეცვლა
+mv linux_history.txt midterm/theory/
+cd midterm/practical/data
+
+1.4 ფარული ფაილების შექმნა და inode-ების ნახვა
+touch .conf1 .conf2 .conf3
+ls -ai
+
+1.5 სრული წაშლა დადასტურების გარეშე
+cd ~
+rm -rf midterm
+
+
+2.1 ფაილის გენერირება (echo -e)
+echo -e "Info: System Booted\nError: Kernel Panic detected\nWarning: High memory usage\nError: Disk /dev/sda1 is full\nInfo: Network connection established" > syslog.txt
+
+2.2 ძებნა და შენახვა (grep)
+grep "Error" syslog.txt > critical_errors.txt
+
+2.3 ტექსტის ჩანაცვლება ეკრანზე (sed)
+sed 's/Error/FATAL_CRASH/' critical_errors.txt
+
+2.4 შებრუნებული კითხვა (tac)
+tac syslog.txt
+
+2.5 შუა ხაზების ამოღება (head + tail)
+head -n 4 syslog.txt | tail -n 2
+
+
+3.1 ძებნა და გვერდობრივი დათვალიერება (find + less)
+find /etc -name "*.conf" | less
+
+3.2 ინფორმაციის დამატება (Append)
+echo "database" >> midterm/theory/linux_history.txt
+
+3.3 სრული ინფორმაცია ბრძანებებზე (whereis)
+whereis sed grep >> cmd_paths.txt
+
+3.4 პროგრამის აბსოლუტური გზა (which)
+which locate
+
+3.5 უსაფრთხო წაშლის ელიასი (Alias)
+alias safe_del='rm -i'
+alias safe_del
+
+
+1.1 დირექტორიის შექმნა და გადასვლა
+mkdir filesystem_test
+cd filesystem_test
+
+1.2 ორიგინალი ფაილის შექმნა
+echo "Original System Data" > source_data.txt
+
+1.3 Soft Link-ის (Symbolic Link) შექმნა
+ln -s source_data.txt soft_data_link
+
+1.4 Hard Link-ის შექმნა და inode-ების შემოწმება
+ln source_data.txt hard_data_link
+ls -i source_data.txt soft_data_link hard_data_link
+
+1.5 ორიგინალის წაშლა და შედეგის შემოწმება
+rm source_data.txt
+cat hard_data_link
+cat soft_data_link
+
+
+2.1 ფაილის შექმნა (services.list)
+echo -e "ssh: active\nftp: inactive\nhttp: active\ndns: failed\ndhcp: active" > services.list
+
+2.2 ფილტრაცია და დამატება (grep + >>)
+grep "active" services.list >> running_services.txt
+
+2.3 ტექსტის ჩანაცვლება ეკრანზე (sed)
+sed 's/active/ONLINE/' running_services.txt
+
+2.4 ბოლო 3 ხაზის გამოტანა (cat + tail)
+cat services.list | tail -n 3
+
+2.5 შებრუნებული გამოტანა (tac)
+tac running_services.txt
+
+
+3.1 Soft Link-ების ძებნა (find -type l)
+find . -type l
+
+3.2 ბრძანების დეტალების მოძიება (whereis)
+whereis ln
+
+3.3 თეორიული განსხვავება (Hard vs Soft Link)
+echo "Hard Link მონაცემების inode-ის ასლია და ორიგინალის წაშლისას რჩება, ხოლო Soft Link მხოლოდ ფაილის სახელის მაჩვენებელია და ორიგინალის წაშლისას ფუჭდება." > search_theory.txt
+
+3.4 სწრაფი ძებნა და შეზღუდვა (locate + head)
+locate passwd | head -n 5
+
+3.5 ელიასის (Alias) შექმნა
+alias mksoft='ln -s'
+alias
+
+
+1.1 ფაილის შექმნა
+echo "Linux is a clone of Unix." > os_theory.txt
+
+1.2 სტრუქტურის შექმნა ერთდროულად (mkdir -p)
+mkdir -p exam_root/bin exam_root/logs
+
+1.3 ფაილის გადატანა
+mv os_theory.txt exam_root/logs/
+
+1.4 Soft Link-ის შექმნა (Theory Shortcut)
+ln -s exam_root/logs/os_theory.txt theory_shortcut
+
+1.5 დირექტორიის წაშლა და ბმულის შემოწმება
+rm -rf exam_root
+ls -l theory_shortcut
+
+
+2.1 ფაილის შექმნა (network.conf)
+echo -e "IP=192.168.1.10\nMASK=255.255.255.0\nGATEWAY=192.168.1.1\nDNS=8.8.8.8" > network.conf
+
+2.2 კონკრეტული პარამეტრის ძებნა (grep)
+grep "GATEWAY" network.conf
+
+2.3 მონაცემის ჩანაცვლება ეკრანზე (sed)
+sed 's/192.168.1.10/10.0.0.5/' network.conf
+
+2.4 შუა ხაზების ამოღება (head + tail)
+head -n 3 network.conf | tail -n 2
+
+2.5 ფაილის დათვალიერება (less)
+less network.conf
+
+
+3.1 მომხმარებლის ფაილების ძებნა (find -user)
+find /var -user $(whoami) -name "*.log" 2>/dev/null
+
+3.2 პროგრამის გზის შენახვა (which)
+which nano > nano_path.txt
+
+3.3 სრული ინფორმაცია ბრძანებაზე (whereis)
+whereis cat
+
+3.4 ფაილების შექმნა და Hard Link-ის დადება
+touch test1 test2
+ln test1 test_hard
+
+3.5 ლოგების ძებნის ელიასი (Alias)
+alias find_logs='find . -name "*.log"'
+alias
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
